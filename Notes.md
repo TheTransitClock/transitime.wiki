@@ -6,7 +6,7 @@ Max distance from segment is something that should vary for each segment. I have
 ## Temporal Matcher.
 Max speed is also something that should vary for each segment. Route 100 has different characteristics at either end as compared to the middle section which is motorway. I intend also adding a optional field to stop_times.txt so you can set what you should consider as the max speed from the current location.
 
-## Headway analysis
+## Headway analysis.
 Need something to look at headway on the whole route to quantify how long it takes a holding method to recover even headway's after a shock.
 
 
