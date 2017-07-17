@@ -7,3 +7,5 @@ Further trial of dispatch method is underway on VIA Route 100 in San Antonio. [V
 Trials of holding method have been completed and paper is to be submitted to TRB with results.
 ***
 Now going to look at testing Kalman implementation for scheduled based services with a view to adapting for frequency based services.
+
+(https://github.com/scrudden/core/wiki/Kalman-testing)
