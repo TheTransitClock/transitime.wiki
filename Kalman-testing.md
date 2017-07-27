@@ -4,4 +4,4 @@ I will first look at the stoppathpredictions for an single stoppath on a single 
 
 Going to pick a single route to work on. Need to first check that arrival and departures are generated consistently and they are in the correct order for the route. 
 
-The arrival and departures are not in the correct order for Route 1. This bring me back to the Spatial Matcher and having a setting for max speed as per the notes page. 
+The arrival and departures are not in the correct order for Route 1. This brings me back to the Spatial Matcher and having a setting for max speed as per the notes page. 
