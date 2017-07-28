@@ -10,3 +10,5 @@ I have now commited the change for max speed.
 
 Set maxDistance to segment to 100 from 300 and this improved things. Going to check Route 2. 
 
+Some vehicles becoming unpredicatble as too early or late. Changing allowableEarlySeconds and allowableLateSeconds to 1200seconds each.
+
