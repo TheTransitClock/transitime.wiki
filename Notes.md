@@ -8,7 +8,7 @@ Max speed is also something that should vary for each segment. Route 100 has dif
 
 ## Headway analysis.
 Need something to look at headway on the whole route to quantify how long it takes a holding method to recover even headway's after a shock.
-
-# Graph of stopPathIndex against arrival / depature times for a vehicle on a route shows up problems with arrivals and departures. This would be an nice graph to add to UI for diagnostics.
+## Graph StopPathIndex against Arrival/Depature times.
+Graph of stopPathIndex against arrival / depature times for a vehicle on a route shows up problems with arrivals and departures. This would be an nice graph to add to UI for diagnostics.
 
 
