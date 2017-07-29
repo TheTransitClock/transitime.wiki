@@ -13,3 +13,5 @@ Set maxDistance to segment to 100 from 300 and this improved things. Going to ch
 Some vehicles becoming unpredicatble as too early or late. Changing allowableEarlySeconds and allowableLateSeconds to 1200seconds each.
 
 Direction needs to be included in cache key for a trip in TripDataHistoryCache.
+
+Kalman looks at last vehicle but should it have a cut off point where this is not taken into account say if it is over an hour old?
