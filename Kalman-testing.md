@@ -15,3 +15,5 @@ Some vehicles becoming unpredicatble as too early or late. Changing allowableEar
 Direction needs to be included in cache key for a trip in TripDataHistoryCache.
 
 Kalman looks at last vehicle but should it have a cut off point where this is not taken into account say if it is over an hour old?
+
+I have make a new PlaybackPredictionAccuracyModule that records prediction accuracy when playback run at full speed.
