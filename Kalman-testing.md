@@ -12,4 +12,4 @@ Set maxDistance to segment to 100 from 300 and this improved things. Going to ch
 
 Some vehicles becoming unpredicatble as too early or late. Changing allowableEarlySeconds and allowableLateSeconds to 1200seconds each.
 
-Direction need to be included in cache key for a trip in TripDataHistoryCache.
+Direction needs to be included in cache key for a trip in TripDataHistoryCache.
