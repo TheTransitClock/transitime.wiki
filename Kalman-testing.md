@@ -18,7 +18,7 @@ Kalman looks at last vehicle but should it have a cut off point where this is no
 
 I have added a new PlaybackPredictionAccuracyModule that records prediction accuracy when playback run at full speed.
 
-This branch [https://github.com/scrudden/transitime-docker/tree/prediction_comparison_hart](https://github.com/scrudden/transitime-docker/tree/prediction_comparison_hart) of transitime-docker uses this new playback module to run several days worth of HART data for Route 2 through transiTime and records the prediction accuracy of the configured method. I intend running this for several configurations and record some graphs to do a basic comparisons of methods. The graph for each will be error versus horizon. I have set up a libre office spreadsheet linked to the postgres database to create the graphs.
+This branch [https://github.com/scrudden/transitime-docker/tree/prediction_comparison_hart](https://github.com/scrudden/transitime-docker/tree/prediction_comparison_hart) of transitime-docker uses this new playback module to run several days worth of HART data for Route 2 through transiTime and records the prediction accuracy of the configured method. I intend running this for several configurations and capturing some graphs to do a basic comparisons of methods. The graph for each will be error versus horizon. I have set up a Libre office spreadsheet linked to the postgres database to create the graphs.
 
 This could be done with the following
 
