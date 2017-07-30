@@ -17,3 +17,5 @@ Direction needs to be included in cache key for a trip in TripDataHistoryCache.
 Kalman looks at last vehicle but should it have a cut off point where this is not taken into account say if it is over an hour old?
 
 I have added a new PlaybackPredictionAccuracyModule that records prediction accuracy when playback run at full speed.
+
+As this branch has scheduled and frequency based support need to run a sample for each and check both against GTFS-realtime validator. 
