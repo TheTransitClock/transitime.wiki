@@ -22,7 +22,7 @@ This branch [https://github.com/scrudden/transitime-docker/tree/prediction_compa
 
 This could be done with the following
 
-1. transiTime default based on schedule
+1. transiTime defaults based on schedule.
 2. LastVehicle for travel times.
 3. transiTime default with 1 days UpdateTravelTimes run.
 4. transiTime default with 2 days UpdateTravelTimes run. 
