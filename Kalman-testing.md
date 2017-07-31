@@ -31,5 +31,5 @@ This could be done with the following
 7. Kalman filter for travel times with 1 days historical data. Dwell times using historical average.
 8. Kalman filter for travel times with 2 days historical data. Dwell times using historical average.
 
-
+Kalman error values needs be persisted at least in a cache between runs. 
 
