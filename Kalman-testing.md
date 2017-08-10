@@ -33,5 +33,5 @@ This could be done with the following
 
 Kalman error values needs be persisted at least in a cache between runs. 
 
-Going to use code fro https://github.com/Transitime/core to produce a baseline.
+Going to use code from https://github.com/Transitime/core to produce a baseline set of results.
 
