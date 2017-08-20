@@ -37,4 +37,4 @@ Going to use code from https://github.com/Transitime/core to produce a baseline 
 
 Have done this base line and it can be run using this [transiTime docker commit](https://github.com/scrudden/transitime-docker/commit/1127f30bcbd08c06480046b0213d5732cb70a7bf).
 
-Now want to ensure the performance in terms of processing speed is similar between transiTime branches. I can turn off caching in the VIA branch using `-Dnet.sf.ehcache.disabled=true` java option and run when configured to use normal transiTime prediction algorithm. Need to add some sort of timer to record the speed of the processing in the playback module.
+I also want to ensure the performance in terms of processing speed is similar between transiTime branches. I can turn off caching in the VIA branch using `-Dnet.sf.ehcache.disabled=true` java option and run when configured to use normal transiTime prediction algorithm. Need to add some sort of timer to record the speed of the processing in the playback module.
