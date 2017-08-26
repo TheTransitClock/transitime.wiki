@@ -31,7 +31,7 @@ This could be done with the following
 7. Kalman filter for travel times with 1 days historical data. Dwell times using historical average.
 8. Kalman filter for travel times with 2 days historical data. Dwell times using historical average.
 
-Kalman error values needs be persisted at least in a cache between runs. 
+Kalman error values needs be persisted at least in a cache between runs. Ehcache will not persist to disk without using paid for options so think I will swap cache to use https://commons.apache.org/proper/commons-jcs/index.html instead. 
 
 Going to use code from https://github.com/Transitime/core to produce a baseline set of results. I need to add new playback module to this branch so this will work.
 
