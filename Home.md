@@ -9,3 +9,6 @@ Trials of holding method have been completed and paper is to be submitted to TRB
 Now going to look at testing Kalman implementation for scheduled based services with a view to adapting for frequency based services.
 
 First post is at https://github.com/scrudden/core/wiki/Kalman-testing
+
+***
+Added a todo page so I can capture stuff that needs to be done. Initial focus is on test tools to ensure merges are not breaking things. 
