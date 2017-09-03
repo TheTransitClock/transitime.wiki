@@ -1,8 +1,8 @@
 Will add info here in relation to what is currently being worked on.
 ***
-First post is at [https://github.com/scrudden/core/wiki/Implementation-of-Real-Time-Dispatching-Method](https://github.com/scrudden/core/wiki/Implementation-of-Real-Time-Dispatching-Method).
+First post is at [Implementation-of-Real-Time-Dispatching-Method](Implementation-of-Real-Time-Dispatching-Method).
 
-Further trial of dispatch method is underway on VIA Route 100 in San Antonio. [VIA trial.](https://github.com/scrudden/core/wiki/Dispatching-method-being-trialled-on-Route-100-for-VIA-agency-VIA-in-San-Antonio.)
+Further trial of dispatch method is underway on VIA Route 100 in San Antonio. [VIA trial.](Dispatching-method-being-trialled-on-Route-100-for-VIA-agency-VIA-in-San-Antonio.)
 
 Trials of holding method have been completed and paper is to be submitted to TRB with results.
 ***
