@@ -9,9 +9,9 @@ Trials of holding method have been completed and paper is to be submitted to TRB
 Now going to look at testing Kalman implementation for scheduled based services with a view to adapting for frequency based services.
 
 First post is at [Kalman testing](Kalman-testing)
-
-***
-Added a [ToDos](./ToDos) page so I can capture stuff that needs to be done. Initial focus is on test tools to ensure merges are not breaking things. 
 ***
 Started implementing web [ui tests](Web-UI-Testing).
 ***
+Added a [ToDos](./ToDos) page so I can capture stuff that needs to be done. Initial focus is on test tools to ensure merges are not breaking things. 
+***
+
