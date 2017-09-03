@@ -13,5 +13,5 @@ First post is at https://github.com/scrudden/core/wiki/Kalman-testing
 ***
 Added a [ToDos](./ToDos) page so I can capture stuff that needs to be done. Initial focus is on test tools to ensure merges are not breaking things. 
 ***
-Start implementing web ui tests.
+Start implementing web [ui tests](Web-UI-Testing).
 ***
