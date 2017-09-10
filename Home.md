@@ -8,7 +8,7 @@ Trials of holding method have been completed and paper is to be submitted to TRB
 ***
 Now going to look at testing Kalman implementation for scheduled based services with a view to adapting for frequency based services.
 
-First post is at [Kalman testing](Kalman-testing)
+First post is at [Prediction-Kalman-testing](Prediction-Kalman-testing)
 ***
 Started implementing web [ui tests](Web-UI-Testing).
 ***
