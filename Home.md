@@ -12,7 +12,7 @@ First post is at [Prediction-Kalman-testing](Prediction-Kalman-testing)
 ***
 Started implementing web [ui tests](Web-UI-Testing).
 ***
-Started collecting test results of merges. First merge is Egan109/master with scrudden/VIA. Intend merging camsys WMATA branch onto this. [Prediction Accuracy tests (https://github.com/scrudden/transitimePredictionAccuracyTesting)
+Started collecting test results of merges. First merge is Egan109/master with scrudden/VIA. Intend merging camsys WMATA branch onto this. [Prediction Accuracy tests](https://github.com/scrudden/transitimePredictionAccuracyTesting)
 ***
 Added a [ToDos](./ToDos) page so I can capture stuff that needs to be done. Initial focus is on test tools to ensure merges are not breaking things. 
 ***
