@@ -1,0 +1,3 @@
+I have change the GTFSFileProcessor to create a [barefoot](https://github.com/bmwcarit/barefoot) map file that can be used by the barefoot tracker server. I then changed the AVL processor to send AVL reports to the tracker server (configured with map file) and then ask for the adjusted value to subsequently do normal transiTime spatial/temporal matching on. The barefoot map created is based on the shapes.txt file in the GTFS file. So it snaps GPS locations to transit routes, not to any road.
+
+Next step is to find some data to demonstrate an improvement. I will be looking at data from Atlanta Streetcar as matching presented a problem during the "holding method" trial.
