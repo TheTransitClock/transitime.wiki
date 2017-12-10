@@ -17,4 +17,4 @@ Started collecting test results of merges. First merge is Egan109/master with sc
 Added a [ToDos](./ToDos) page so I can capture stuff that needs to be done. Initial focus is on test tools to ensure merges are not breaking things. 
 ***
 Have created a [branch](https://github.com/TheTransitClock/transitime/tree/barefoot) to integrate the [map matching](https://github.com/TheTransitClock/transitime/wiki/Map-Matching) system barefoot into transiTime. 
-
+As part of the integration of barefoot a new OneBusAway module has been created. It takes a GTFS file and produces a barefoot map file from it. It does this by creating barefoot roads for each of the shapes in shapes.txt.
