@@ -18,3 +18,5 @@ Added a [ToDos](./ToDos) page so I can capture stuff that needs to be done. Init
 ***
 Have created a [branch](https://github.com/TheTransitClock/transitime/tree/barefoot) to integrate the [map matching](https://github.com/TheTransitClock/transitime/wiki/Map-Matching) system barefoot into transiTime. 
 As part of the integration of barefoot a new [OneBusAway module](https://github.com/OneBusAway/onebusaway-gtfs-to-barefoot) has been created. It takes a GTFS file and produces a barefoot map file from it. It does this by creating barefoot roads for each of the shapes in shapes.txt.
+***
+Rebranding to the TheTransitClock is ongoing. A merge of all major forks has been done and is now on the develop branch. I am checking the quality of this merge. Once this is done it is intended to change the transitime package name in the source, and the module name itself.
