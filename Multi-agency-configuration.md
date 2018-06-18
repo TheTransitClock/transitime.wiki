@@ -160,12 +160,43 @@ java -jar -Dtransitclock.configFiles=transitclockIntercity.properties -Dtransitc
 
 It is very important to specify the property transitclock.rmi.secondaryRmiPort. 0 meas random. If you are going to use some firewall between the core and API, you might want to have it fixed.
 
-5.- Create API key.
+5. Create API key.
 
 In order to access the API, it is needed to create a key. This is done by the next command. Notice that you might have more than one key. It is intended to be per application.
 
 ```
 java -jar CreateAPIKey.jar -c transitclockAgency01.properties -d appFooDesc -e foo@foo.org -name appFooName -p 1233 -u www.foo.org
 ``` 
+6. Create WebAgancy
 
+```
+java -Dhibernate.connection.url=jdbc:mysql://192.168.xxx.yyyy/DB_NAME_01 -Dhibernate.connection.username=xxxx -Dhibernate.connection.password=yyyyy -jar CreateWebAgency.jar 01  localhost DB_NAME_01 mysql 192.168.xxx.yyy:3306 dbuser dbpasswd
+```
+This has to be done for both agencies. Notice that the database of Agency01 is used for storing this data.
 
+7. Running API and WEB APPs
+
+Now it is possible to run Both WebApp and API. It is possible to run it in Tomcat or Jetty. The important configuration is the file set in web.xml:
+```xml
+<context-param>
+		<param-name>transitime_config_file_location</param-name>
+		<!-- Set to customized properties file with db config info and such -->
+		<param-value>/usr/local/transitclock/config/transitclockConfig.xml</param-value>  
+</context-param>
+```
+This file should by like:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<transitclock>
+ <db>
+ <dbName>DB_NAME_01</dbName>
+ <dbHost>192.168.xxx.yyyy</dbHost>
+ <dbType>mysql</dbType>     
+ <dbUserName>dbUser</dbUserName>
+ <dbPassword>dbPasswd</dbPassword>
+</db>
+   
+</transitclock>
+
+```
