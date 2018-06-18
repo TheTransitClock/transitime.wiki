@@ -36,7 +36,8 @@ transitclock.hibernate.configFile=hibernate.cfg.xml
 
 * Agency 02 (transitclockIntercity.properties)
 
-```transitclock.core.agencyId=02
+```
+transitclock.core.agencyId=02
 transitclock.web.mapTileUrl=http://tile.openstreetmap.org/{z}/{x}/{y}.png
 transitclock.modules.optionalModulesList=org.transitclock.avl.GtfsRealtimeModule
 #This is the one used by quick start example (Intercty)
