@@ -21,4 +21,4 @@ As part of the integration of barefoot a new [OneBusAway module](https://github.
 ***
 Rebranding to the TheTransitClock is ongoing. A merge of all major forks has been done and is now on the develop branch. I am checking the quality of this merge. Once this is done it is intended to change the transitime package name in the source, and the module name itself.
 
-The name was inspired by this story
+The name was inspired by this [story](http://www.rmg.co.uk/see-do/we-recommend/attractions/william-hardy-transit-clock)
