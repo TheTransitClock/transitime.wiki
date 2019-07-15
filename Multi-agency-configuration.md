@@ -2,7 +2,17 @@ In order to run TheTransitClock with Web and API module it is important to know 
 1. Core
 2. API
 3. WEB
+```
+          __________                 ______               _____
+         |          |               |      |             |     |
+         |  Core  1 | ---- RMI ---- |  API |--- REST ----| WEB |
+         |__________|            |  |______|             |_____|
+          __________             |
+         |          |            |
+         |  Core  2 | ---- RMI --|   
+         |__________|               
 
+```
 The Core is the main application. It processes the AVL data and generates the predictions. One instance of Core application is needed for each agency. 
 
 The API relies on the Core information using RMI for communication. One instance of API can be used for more than one Core.
