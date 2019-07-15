@@ -2,6 +2,9 @@ In order to run TheTransitClock with Web and API module it is important to know 
 1. Core
 2. API
 3. WEB
+
+Every application will use a property file to know the configuration.
+
 ```
           __________                 ______               _____
          |          |               |      |             |     |
@@ -12,23 +15,30 @@ In order to run TheTransitClock with Web and API module it is important to know 
          |  Core  2 | ---- RMI --|   
          |__________|               
 
-```
-The Core is the main application. It processes the AVL data and generates the predictions. One instance of Core application is needed for each agency. 
 
-The API relies on the Core information using RMI for communication. One instance of API can be used for more than one Core.
+
+```
+The CORE is the main application. It processes the AVL data and generates the predictions. One instance of Core application is needed for each agency. 
+
+The API relies on the Core information using RMI for communication. One instance of API can be used for more than one CORE.
 
 The WEB application uses the API Rest interface.
+
+In order to run the CORE, it is necessary to load the GTFS file for each CORE. The GtfsFileProcessor is used for this purpose.  
+
 
 
 
  
 
+The steps to run multiagency are:
 
+## Enviroment
 
-This page will help you to configure a multi agent in one machine.
 1. Prepare database
  Create one database for each agency with sufficient permissions to create tables. 
-2. Create two configuration files for TheTransitClock.
+
+2. Create a configuration file for each core: (in this case 2)
 * Agency 01 (transitclockAgency01.properties)
 
 ```
@@ -58,7 +68,7 @@ transitclock.db.dbHost=192.168.x.y
 transitclock.db.dbType=mysql
 transitclock.db.dbUserName=xxxx
 transitclock.db.dbPassword=yyyyy
-transitclock.hibernate.configFile=hibernate.cfg.xml
+transitclock.hibernate.configFile=/ABSOLUTE_PATH_TO/hibernate.cfg.xml
 ```
 
 * Agency 02 (transitclockIntercity.properties)
@@ -78,7 +88,7 @@ transitclock.db.dbHost=192.168.x.y
 transitclock.db.dbType=mysql
 transitclock.db.dbUserName=xxxx
 transitclock.db.dbPassword=yyyy
-transitclock.hibernate.configFile=hibernate.cfg.xml
+transitclock.hibernate.configFile=/ABSOLUTE_PATH_TO/hibernate.cfg.xml
 ```
 
 * hibernate.cfg.xml
@@ -164,19 +174,43 @@ transitclock.hibernate.configFile=hibernate.cfg.xml
    <mapping resource="named_queries.hbm.xml" />
   </session-factory>
 </hibernate-configuration>
+
+## Data
+
 ```
 
 3. Populate the GTFS data
 
 ```
-java -Dtransitclock.logging.dir=/tmp -jar GtfsFileProcessor.jar -c transitclockAgency01.properties -storeNewRevs -skipDeleteRevs  -gtfsZipFileName Intercity.zip
+java -Dtransitclock.logging.dir=/tmp -jar GtfsFileProcessor.jar -c transitclockAgency01.properties -storeNewRevs -skipDeleteRevs  -gtfsZipFileName Agency1.zip
 ```
 
 ```
 java -Dtransitclock.logging.dir=/tmp -jar GtfsFileProcessor.jar -c transitclockIntercity.properties -storeNewRevs -skipDeleteRevs  -gtfsZipFileName Intercity.zip
 ```
 
-4. Run the core
+4. Create API key.
+
+In order to access the CORE information through the API a key is needed. This is done by the next command. Notice that you might have more than one key. It is intended to be per application.
+
+```
+java -jar CreateAPIKey.jar -c transitclockAgency01.properties -d appFooDesc -e foo@foo.org -name appFooName -p 1233 -u www.foo.org
+``` 
+This will be store in the table "ApiKeys". This table is accessed directly by the API.
+
+5. Create WebAgancy
+
+```
+java -Dhibernate.connection.url=jdbc:mysql://192.168.xxx.yyyy/DB_NAME_01 -Dhibernate.connection.username=xxxx -Dhibernate.connection.password=yyyyy -jar CreateWebAgency.jar 01  localhost DB_NAME_01 mysql 192.168.xxx.yyy:3306 dbuser dbpasswd
+```
+This has to be done for both agencies. Notice that the database of Agency01 is used for storing this data.
+
+This will be store in the table "WebAgencies". This table is accessed directly by the API.
+
+## RUNNING
+6. Run the CORE
+
+One instance per agency. In this case two
 
 ```
 java -jar -Dtransitclock.configFiles=transitclockAgency01.properties -Dtransitclock.logging.dir=/tmp   -jar Core.jar
@@ -188,23 +222,11 @@ java -jar -Dtransitclock.configFiles=transitclockIntercity.properties -Dtransitc
 
 It is very important to specify the property transitclock.rmi.secondaryRmiPort. 0 meas random. If you are going to use some firewall between the core and API, you might want to have it fixed.
 
-5. Create API key.
-
-In order to access the API, it is needed to create a key. This is done by the next command. Notice that you might have more than one key. It is intended to be per application.
-
-```
-java -jar CreateAPIKey.jar -c transitclockAgency01.properties -d appFooDesc -e foo@foo.org -name appFooName -p 1233 -u www.foo.org
-``` 
-6. Create WebAgancy
-
-```
-java -Dhibernate.connection.url=jdbc:mysql://192.168.xxx.yyyy/DB_NAME_01 -Dhibernate.connection.username=xxxx -Dhibernate.connection.password=yyyyy -jar CreateWebAgency.jar 01  localhost DB_NAME_01 mysql 192.168.xxx.yyy:3306 dbuser dbpasswd
-```
-This has to be done for both agencies. Notice that the database of Agency01 is used for storing this data.
 
 7. Running API and WEB APPs
 
-Now it is possible to run Both WebApp and API. It is possible to run it in Tomcat or Jetty. The important configuration is the file set in web.xml:
+Now it is possible to run Both WebApp and API. It might be done in Tomcat or Jetty. The important configuration is the file set in web.xml:
+
 ```xml
 <context-param>
 		<param-name>transitime_config_file_location</param-name>
@@ -228,3 +250,18 @@ This file should by like:
 </transitclock>
 
 ```
+
+The API should be specified through the system parameters. In tomcat:
+Edit $CATALINA_HOME/bin/setenv.sh
+```
+export CATALINA_OPTS="$CATALINA_OPTS -Dtransitclock.apikey=XXXXX"
+```
+
+## Differences with a single Agency Environment
+
+1. In a single Agency Environment only one property file is needed and is is specified in every execution, including tomcat environment, with the option -Dtransitclock.configFiles. Both WEB and API WEB-INF/web.xml are pointing to 
+ ${transitclock.configFiles}  parameter.
+
+1. In a single Agency Environment there is no need to set transitclock.rmi.secondaryRmiPort to zero.
+
+
