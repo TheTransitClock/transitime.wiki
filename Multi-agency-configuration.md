@@ -208,9 +208,9 @@ This has to be done for both agencies. Notice that the database of Agency01 is u
 This will be store in the table "WebAgencies". This table is accessed directly by the API.
 
 ## RUNNING
-6. Run the CORE
+6. Running the CORE
 
-One instance per agency. In this case two
+One instance per agency. In this case two.
 
 ```
 java -jar -Dtransitclock.configFiles=transitclockAgency01.properties -Dtransitclock.logging.dir=/tmp   -jar Core.jar
