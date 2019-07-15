@@ -1,3 +1,20 @@
+In order to run TheTransitClock with Web and API module it is important to know that there are three components that need to be running:
+1. Core
+2. API
+3. WEB
+
+The Core is the main application. It processes the AVL data and generates the predictions. One instance of Core application is needed for each agency. 
+
+The API relies on the Core information using RMI for communication. One instance of API can be used for more than one Core.
+
+The WEB application uses the API Rest interface.
+
+
+
+ 
+
+
+
 This page will help you to configure a multi agent in one machine.
 1. Prepare database
  Create one database for each agency with sufficient permissions to create tables. 
