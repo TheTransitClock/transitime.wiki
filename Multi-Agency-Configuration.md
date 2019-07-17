@@ -32,14 +32,14 @@ For the example on this page, this will include 2 agencies. Each core processes 
 ```properties
 # Replace database info below with your configuration
 transitclock.core.agencyId=halifax
-transitclock.db.dbUserName=postgres
+transitclock.db.dbUserName=DatabaseUsername
 transitclock.db.dbPassword=DatabasePassword
 transitclock.db.dbName=agency-halifax
 transitclock.db.dbHost=0.0.0.0
 transitclock.db.dbType=postgresql
 transitclock.avl.gtfsRealtimeFeedURI=http://gtfs.halifax.ca/realtime/Vehicle/VehiclePositions.pb
 transitclock.hibernate.connection.url=jdbc:postgresql://0.0.0.0:5432/agency-halifax
-transitclock.hibernate.configFile=/usr/local/transitclock/config/hibernate.cfg.xml
+transitclock.hibernate.configFile=hibernate.cfg.xml
 transitclock.modules.optionalModulesList=org.transitclock.avl.GtfsRealtimeModule
 transitclock.web.mapTileUrl=https://tile.openstreetmap.org/{z}/{x}/{y}.png
 transitclock.web.mapTileCopyright=OpenStreetMap
@@ -51,14 +51,14 @@ transitclock.rmi.secondaryRmiPort=0
 ```properties
 # This is a similar configuration used by the Quick Start example (Intercity)
 transitclock.core.agencyId=tampa
-transitclock.db.dbUserName=postgres
+transitclock.db.dbUserName=DatabaseUsername
 transitclock.db.dbPassword=DatabasePassword
 transitclock.db.dbName=agency-tampa
 transitclock.db.dbHost=0.0.0.0
 transitclock.db.dbType=postgresql
 transitclock.avl.gtfsRealtimeFeedURI=http://api.tampa.onebusaway.org:8088/vehicle-positions
 transitclock.hibernate.connection.url=jdbc:postgresql://0.0.0.0:5432/agency-tampa
-transitclock.hibernate.configFile=/usr/local/transitclock/config/hibernate.cfg.xml
+transitclock.hibernate.configFile=hibernate.cfg.xml
 transitclock.modules.optionalModulesList=org.transitclock.avl.GtfsRealtimeModule
 transitclock.web.mapTileUrl=https://tile.openstreetmap.org/{z}/{x}/{y}.png
 transitclock.web.mapTileCopyright=OpenStreetMap
@@ -99,8 +99,8 @@ Be sure to specify the correct path to the properties file after the `-c` argume
 ```sh
 java \
   -Dtransitclock.logging.dir=/tmp \
-  -cp /usr/local/transitclock/Core.jar org.transitclock.applications.GtfsFileProcessor \
-  -c "/usr/local/transitclock/config/halifax.properties" \
+  -cp Core.jar org.transitclock.applications.GtfsFileProcessor \
+  -c "halifax.properties" \
   -storeNewRevs \
   -skipDeleteRevs \
   -gtfsUrl http://gtfs.halifax.ca/static/google_transit.zip \
@@ -112,8 +112,8 @@ java \
 ```sh
 java \
   -Dtransitclock.logging.dir=/tmp \
-  -cp /usr/local/transitclock/Core.jar org.transitclock.applications.GtfsFileProcessor \
-  -c "/usr/local/transitclock/config/tampa.properties" \
+  -cp Core.jar org.transitclock.applications.GtfsFileProcessor \
+  -c "tampa.properties" \
   -storeNewRevs \
   -skipDeleteRevs \
   -gtfsUrl http://www.gohart.org/google/google_transit.zip \
@@ -122,12 +122,12 @@ java \
 
 ### 4. Create API key.
 
-In order to access Core data through the API, an API key is needed. Complete this step for each agency. The API key will be stored in the table *ApiKeys* in each agency's respective database. This table is then accessed directly by the API.
+To access Core data through the API, an API key is needed. Complete this step for each agency. The API key will be stored in the table *ApiKeys* in each agency's respective database. This table is then accessed directly by the API.
 
 ```sh
 java \
-  -cp /usr/local/transitclock/Core.jar org.transitclock.applications.CreateAPIKey \
-  -c "/usr/local/transitclock/config/halifax.properties" \
+  -cp Core.jar org.transitclock.applications.CreateAPIKey \
+  -c "halifax.properties" \
   -n "Kris Appleseed" \
   -u "https://www.google.com" \
   -e "info@example.com" \
@@ -137,8 +137,8 @@ java \
 
 ```sh
 java \
-  -cp /usr/local/transitclock/Core.jar org.transitclock.applications.CreateAPIKey \
-  -c "/usr/local/transitclock/config/tampa.properties" \
+  -cp Core.jar org.transitclock.applications.CreateAPIKey \
+  -c "tampa.properties" \
   -n "Kris Appleseed" \
   -u "https://www.google.com" \
   -e "info@example.com" \
@@ -146,70 +146,96 @@ java \
   -d "Core access application"
 ```
 
-5. Create WebAgancy
+### 5. Create WebAgancy
 
-```
-java -Dhibernate.connection.url=jdbc:mysql://192.168.xxx.yyyy/DB_NAME_01 -Dhibernate.connection.username=xxxx -Dhibernate.connection.password=yyyyy -jar CreateWebAgency.jar 01  localhost DB_NAME_01 mysql 192.168.xxx.yyy:3306 dbuser dbpasswd
-```
-This has to be done for both agencies. Notice that the database of Agency01 is used for storing this data.
+All WebAgency data must be stored in the primary agency's database. For this example, Halifax Transit is the primary agency and all others that follow are secondary. The WebAgency will be stored in the table *WebAgencies*. This table is then accessed directly by the API.
 
-This will be store in the table "WebAgencies". This table is accessed directly by the API.
+#### Halifax Transit
 
-## RUNNING
-6. Running the CORE
-
-One instance per agency. In this case two.
-
-```
-java -jar -Dtransitclock.configFiles=transitclockAgency01.properties -Dtransitclock.logging.dir=/tmp   -jar Core.jar
-```
-
-```
-java -jar -Dtransitclock.configFiles=transitclockIntercity.properties -Dtransitclock.logging.dir=/tmp  -Dtransitclock.rmi.secondaryRmiPort=0 -jar Core.jar
-```
-
-It is very important to specify the property transitclock.rmi.secondaryRmiPort. 0 meas random. If you are going to use some firewall between the core and API, you might want to have it fixed.
-
-
-7. Running API and WEB APPs
-
-Now it is possible to run Both WebApp and API. It might be done in Tomcat or Jetty. The important configuration is the file set in web.xml:
-
-```xml
-<context-param>
-		<param-name>transitime_config_file_location</param-name>
-		<!-- Set to customized properties file with db config info and such -->
-		<param-value>/usr/local/transitclock/config/transitclockConfig.xml</param-value>  
-</context-param>
-```
-This file should by like:
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<transitclock>
- <db>
- <dbName>DB_NAME_01</dbName>
- <dbHost>192.168.xxx.yyyy</dbHost>
- <dbType>mysql</dbType>     
- <dbUserName>dbUser</dbUserName>
- <dbPassword>dbPasswd</dbPassword>
-</db>
-   
-</transitclock>
-
+```sh
+java \
+  -Dhibernate.connection.url=jdbc:postgresql://0.0.0.0:5432/agency-halifax \
+  -Dhibernate.connection.username=DatabaseUsername \
+  -Dhibernate.connection.password=DatabasePassword \
+  -cp Core.jar org.transitclock.db.webstructs.WebAgency \
+  halifax \
+  127.0.0.1 \
+  agency-halifax \
+  postgresql \
+  0.0.0.0 \
+  DatabaseUsername \
+  DatabasePassword
 ```
 
-The API should be specified through the system parameters. In tomcat:
-Edit $CATALINA_HOME/bin/setenv.sh
+#### Tampa HART
+
+Remember that WebAgency data is stored in the first (primary) agency's database.
+
+```sh
+java \
+  -Dhibernate.connection.url=jdbc:postgresql://0.0.0.0:5432/agency-halifax \
+  -Dhibernate.connection.username=DatabaseUsername \
+  -Dhibernate.connection.password=DatabasePassword \
+  -cp Core.jar org.transitclock.db.webstructs.WebAgency \
+  tampa \
+  127.0.0.1 \
+  agency-halifax \
+  postgresql \
+  0.0.0.0 \
+  DatabaseUsername \
+  DatabasePassword
 ```
-export CATALINA_OPTS="$CATALINA_OPTS -Dtransitclock.apikey=XXXXX"
+
+## Running TheTransitClock
+
+### 6. Start RMI registry
+
+```sh
+rmiregistry &
 ```
+
+### 7. Start all Cores
+
+It's very important that the properties files have a correct database configuration for this step to work.
+
+#### Halifax Transit
+
+```sh
+java \
+  -Dtransitclock.configFiles=halifax.properties \
+  -Dtransitclock.logging.dir=/tmp \
+  -Dtransitclock.rmi.secondaryRmiPort=0 \
+  -jar Core.jar
+```
+
+#### Tampa HART
+
+```
+java \
+  -Dtransitclock.configFiles=tampa.properties \
+  -Dtransitclock.logging.dir=/tmp \
+  -Dtransitclock.rmi.secondaryRmiPort=0 \
+  -jar Core.jar
+```
+
+### 8. Start TheTransitClock API and Web
+
+Using Halifax's API key from earlier, set it as a system property for both Java and Catalina (Tomcat)
+
+```sh
+export JAVA_OPTS="-Dtransitclock.apikey=ABC123 \
+-Dtransitclock.configFiles=/usr/local/transitclock/config/halifax.properties \
+-Dtransitclock.hibernate.configFile=/usr/local/transitclock/config/hibernate.cfg.xml"
+
+export CATALINA_OPTS="-Dtransitclock.apikey=ABC123 \
+-Dtransitclock.configFiles=/usr/local/transitclock/config/halifax.properties \
+-Dtransitclock.hibernate.configFile=/usr/local/transitclock/config/hibernate.cfg.xml"
+```
+
+Alternatively, you can set these properties in `$CATALINA_HOME/bin/setenv.sh`
 
 ## Differences with a single Agency Environment
 
-1. In a single Agency Environment only one property file is needed and is is specified in every execution, including tomcat environment, with the option -Dtransitclock.configFiles. Both WEB and API WEB-INF/web.xml are pointing to 
- ${transitclock.configFiles}  parameter.
+1. In a single agency environment only one property file is needed and it's specified in every execution, including Tomcat, with the option `-Dtransitclock.configFiles`. Both Web and API `WEB-INF/web.xml` are pointing to the `${transitclock.configFiles}` parameter.
 
-1. In a single Agency Environment there is no need to set transitclock.rmi.secondaryRmiPort to zero.
-
-
+2. There is no need to set `transitclock.rmi.secondaryRmiPort=0` when only using 1 agency.
