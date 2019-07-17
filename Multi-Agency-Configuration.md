@@ -2,6 +2,10 @@
 
 To run TheTransitClock with the Web and API modules, there are three components that need to be running: the **Cores**, **API**, and **Web**. Each application uses a Java properties file (1 per agency) to know the database and agency configuration.
 
+### Is this any different to launching a single-agency version of TheTransitClock?
+
+**No.** The steps may be a bit longer in this guide, however, the process and structure remains the same. For single-agency instances, follow only the steps for the first agency.
+
 ### Runtime Structure
 
 <img width="500px" alt="Multiple cores feed into the RMI registry. The API reads data from the RMI to communicate with the cores. The Web app then communicates with the API using a REST interface." title="Multiple cores feed into the RMI registry. The API reads data from the RMI to communicate with the cores. The Web app then communicates with the API using a REST interface." src="https://user-images.githubusercontent.com/5000732/61389750-70523d80-a887-11e9-9adf-60d62eb1568e.png">
@@ -233,9 +237,3 @@ export CATALINA_OPTS="-Dtransitclock.apikey=ABC123 \
 ```
 
 Alternatively, you can set these properties in `$CATALINA_HOME/bin/setenv.sh`
-
-## Differences with a single Agency Environment
-
-1. In a single agency environment only one property file is needed and it's specified in every execution, including Tomcat, with the option `-Dtransitclock.configFiles`. Both Web and API `WEB-INF/web.xml` are pointing to the `${transitclock.configFiles}` parameter.
-
-2. There is no need to set `transitclock.rmi.secondaryRmiPort=0` when only using 1 agency.
