@@ -27,18 +27,18 @@ Create one database for each agency with permissions to create tables. PostgreSQ
 
 For the example on this page, this will include 2 agencies. Each core processes data for one agency only, so there will be 2 running cores by the end of the example.
 
-#### Agency 01 (transitclockAgency01.properties)
+#### Agency 1: Halifax Transit (halifax.properties)
 
 ```properties
 # Replace database info below with your configuration
-transitclock.core.agencyId=01
+transitclock.core.agencyId=halifax
 transitclock.db.dbUserName=postgres
 transitclock.db.dbPassword=DatabasePassword
-transitclock.db.dbName=agency-01
+transitclock.db.dbName=agency-halifax
 transitclock.db.dbHost=0.0.0.0
 transitclock.db.dbType=postgresql
-transitclock.avl.gtfsRealtimeFeedURI=http://localhost:2345/vehicle-positions
-transitclock.hibernate.connection.url=jdbc:postgresql://0.0.0.0:5432/agency-01
+transitclock.avl.gtfsRealtimeFeedURI=http://gtfs.halifax.ca/realtime/Vehicle/VehiclePositions.pb
+transitclock.hibernate.connection.url=jdbc:postgresql://0.0.0.0:5432/agency-halifax
 transitclock.hibernate.configFile=/usr/local/transitclock/config/hibernate.cfg.xml
 transitclock.modules.optionalModulesList=org.transitclock.avl.GtfsRealtimeModule
 transitclock.web.mapTileUrl=https://tile.openstreetmap.org/{z}/{x}/{y}.png
@@ -46,18 +46,18 @@ transitclock.web.mapTileCopyright=OpenStreetMap
 transitclock.rmi.secondaryRmiPort=0
 ```
 
-#### Agency 02 (transitclockIntercity.properties)
+#### Agency 2: Tampa HART (tampa.properties)
 
 ```properties
 # This is a similar configuration used by the Quick Start example (Intercity)
-transitclock.core.agencyId=02
+transitclock.core.agencyId=tampa
 transitclock.db.dbUserName=postgres
 transitclock.db.dbPassword=DatabasePassword
-transitclock.db.dbName=agency-02
+transitclock.db.dbName=agency-tampa
 transitclock.db.dbHost=0.0.0.0
 transitclock.db.dbType=postgresql
-transitclock.avl.gtfsRealtimeFeedURI=http://api.pugetsound.onebusaway.org/api/gtfs_realtime/vehicle-positions-for-agency/19.pb?key=6d665ba6-0d09-459d-b815-5388215e8b7f
-transitclock.hibernate.connection.url=jdbc:postgresql://0.0.0.0:5432/agency-02
+transitclock.avl.gtfsRealtimeFeedURI=http://api.tampa.onebusaway.org:8088/vehicle-positions
+transitclock.hibernate.connection.url=jdbc:postgresql://0.0.0.0:5432/agency-tampa
 transitclock.hibernate.configFile=/usr/local/transitclock/config/hibernate.cfg.xml
 transitclock.modules.optionalModulesList=org.transitclock.avl.GtfsRealtimeModule
 transitclock.web.mapTileUrl=https://tile.openstreetmap.org/{z}/{x}/{y}.png
@@ -90,26 +90,61 @@ transitclock.rmi.secondaryRmiPort=0
 </hibernate-configuration>
 ```
 
-## Data
+### 3. Load all GTFS data
 
-3. Populate the GTFS data
+Be sure to specify the correct path to the properties file after the `-c` argument.
 
+#### Halifax Transit
+
+```sh
+java \
+  -Dtransitclock.logging.dir=/tmp \
+  -cp /usr/local/transitclock/Core.jar org.transitclock.applications.GtfsFileProcessor \
+  -c "/usr/local/transitclock/config/halifax.properties" \
+  -storeNewRevs \
+  -skipDeleteRevs \
+  -gtfsUrl http://gtfs.halifax.ca/static/google_transit.zip \
+  -maxTravelTimeSegmentLength 100
 ```
-java -Dtransitclock.logging.dir=/tmp -jar GtfsFileProcessor.jar -c transitclockAgency01.properties -storeNewRevs -skipDeleteRevs  -gtfsZipFileName Agency1.zip
+
+#### Tampa HART
+
+```sh
+java \
+  -Dtransitclock.logging.dir=/tmp \
+  -cp /usr/local/transitclock/Core.jar org.transitclock.applications.GtfsFileProcessor \
+  -c "/usr/local/transitclock/config/tampa.properties" \
+  -storeNewRevs \
+  -skipDeleteRevs \
+  -gtfsUrl http://www.gohart.org/google/google_transit.zip \
+  -maxTravelTimeSegmentLength 100
 ```
 
-```
-java -Dtransitclock.logging.dir=/tmp -jar GtfsFileProcessor.jar -c transitclockIntercity.properties -storeNewRevs -skipDeleteRevs  -gtfsZipFileName Intercity.zip
+### 4. Create API key.
+
+In order to access Core data through the API, an API key is needed. Complete this step for each agency. The API key will be stored in the table *ApiKeys* in each agency's respective database. This table is then accessed directly by the API.
+
+```sh
+java \
+  -cp /usr/local/transitclock/Core.jar org.transitclock.applications.CreateAPIKey \
+  -c "/usr/local/transitclock/config/halifax.properties" \
+  -n "Kris Appleseed" \
+  -u "https://www.google.com" \
+  -e "info@example.com" \
+  -p "8005555555" \
+  -d "Core access application"
 ```
 
-4. Create API key.
-
-In order to access the CORE information through the API a key is needed. This is done by the next command. Notice that you might have more than one key. It is intended to be per application.
-
+```sh
+java \
+  -cp /usr/local/transitclock/Core.jar org.transitclock.applications.CreateAPIKey \
+  -c "/usr/local/transitclock/config/tampa.properties" \
+  -n "Kris Appleseed" \
+  -u "https://www.google.com" \
+  -e "info@example.com" \
+  -p "8005555555" \
+  -d "Core access application"
 ```
-java -jar CreateAPIKey.jar -c transitclockAgency01.properties -d appFooDesc -e foo@foo.org -name appFooName -p 1233 -u www.foo.org
-``` 
-This will be store in the table "ApiKeys". This table is accessed directly by the API.
 
 5. Create WebAgancy
 
