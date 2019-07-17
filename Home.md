@@ -1,3 +1,12 @@
+### How do I launch TheTransitClock?
+Please see [this page](https://github.com/TheTransitClock/transitime/wiki/Multi-Agency-Configuration) for instructions. Alternatively, you can compile the [transitclockQuickStart](https://github.com/TheTransitClock/transitime/tree/develop/transitclockQuickStart) Java app using Maven, although it's limited to only one agency.
+
+### Where did the name come from?
+
+The name was inspired by this [story](http://www.rmg.co.uk/see-do/we-recommend/attractions/william-hardy-transit-clock)
+
+## Bulletin Board
+
 Will add info here in relation to what is currently being worked on.
 ***
 First post is at [Implementation-of-Real-Time-Dispatching-Method](Implementation-of-Real-Time-Dispatching-Method).
@@ -20,5 +29,3 @@ Have created a [branch](https://github.com/TheTransitClock/transitime/tree/baref
 As part of the integration of barefoot a new [OneBusAway module](https://github.com/OneBusAway/onebusaway-gtfs-to-barefoot) has been created. It takes a GTFS file and produces a barefoot map file from it. It does this by creating barefoot roads for each of the shapes in shapes.txt.
 ***
 Rebranding to the TheTransitClock is ongoing. A merge of all major forks has been done and is now on the develop branch. I am checking the quality of this merge. Once this is done it is intended to change the transitime package name in the source, and the module name itself.
-
-The name was inspired by this [story](http://www.rmg.co.uk/see-do/we-recommend/attractions/william-hardy-transit-clock)
